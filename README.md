@@ -13,7 +13,7 @@ By utilizing **GraphRAG (Retrieval-Augmented Generation over Graphs)**, the Copi
 
 ## 🚀 Key Features
 *   **Multi-Hop Topology Mapping**: Visualizes hidden money trails 2 hops deep to uncover syndicate connections.
-*   **Graph Anomaly Engine**: Detects circular laundering, high-velocity smurfing, and shared-device collusion without heavy SciPy dependencies.
+*   **Graph Anomaly Engine**: Detects circular laundering, high-velocity smurfing, and shared-device collusion.
 *   **Forensic AI Copilot**: Uses context-aware LLM analysis to turn raw graph data into actionable compliance documents.
 *   **Modern 2026 Enterprise UI**: Cyber-secure dark-mode dashboard featuring an interactive force-directed network graph and one-click reporting.
 
@@ -23,7 +23,7 @@ By utilizing **GraphRAG (Retrieval-Augmented Generation over Graphs)**, the Copi
 *   **Backend**: Python, FastAPI, NetworkX (Graph Analytics)
 *   **Frontend**: Tailwind CSS, Vis-Network, JavaScript (Fetch API)
 *   **AI/LLM**: GraphRAG orchestration with customizable system prompts
-*   **Interface**: FastAPI-served modern web UI (Unified full-stack architecture)
+*   **Interface**: Unified full-stack architecture serving API and UI
 
 ---
 
@@ -34,11 +34,8 @@ Ensure you have Python 3.14+ and Node.js installed.
 
 ### 2. Setup
 ```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/fraud-copilot.git
+git clone https://github.com/Bhuvansh12/fraud-copilot.git
 cd fraud-copilot
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
@@ -71,8 +68,3 @@ The Copilot generates a 3-part investigative report for any target VPA:
 1. **Executive Risk Verdict**: High/Critical alert status.
 2. **Topology Evidence**: Chronological breakdown of money flows.
 3. **Compliance Action**: Targeted freeze/blacklist recommendations.
-
----
-
-<p align="center"><i>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></i></p>
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
