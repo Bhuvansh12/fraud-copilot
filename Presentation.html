@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphRAG Fraud Copilot Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f8fafc; overflow: hidden; }
+        .slide { display: none; height: 100vh; width: 100vw; padding: 4rem; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .active { display: flex; animation: fadeIn 0.8s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .card { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(10px); border: 1px solid rgba(148, 163, 184, 0.1); border-radius: 1.5rem; padding: 2rem; }
+        .accent-red { color: #ef4444; }
+        .accent-amber { color: #f59e0b; }
+        .accent-blue { color: #3b82f6; }
+        .progress-bar { position: fixed; bottom: 0; left: 0; height: 4px; background: #ef4444; transition: width 0.3s ease; }
+    </style>
+</head>
+<body>
+
+    <div id="progress" class="progress-bar" style="width: 0%"></div>
+
+    <!-- Slide 1: Title -->
+    <div class="slide active">
+        <h3 class="text-red-500 font-bold tracking-widest uppercase mb-4">Enterprise Security 2026</h3>
+        <h1 class="text-6xl font-extrabold mb-6 bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">GraphRAG-Powered<br>Fraud Investigation Copilot</h1>
+        <p class="text-xl text-slate-400 max-w-2xl">A "Smart Map" for catching online payment scammers using Graph AI and Forensic Intelligence.</p>
+        <div class="mt-12 text-sm text-slate-500 animate-bounce">Press SPACE or → to start</div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10">The Scammer's Secret</h2>
+        <div class="grid grid-cols-2 gap-8 max-w-5xl">
+            <div class="card text-left border-l-4 border-red-500">
+                <h3 class="text-xl font-bold mb-4 text-red-400">The Problem</h3>
+                <p class="text-slate-300 italic text-lg">"Scammers don't just send money from A to B. They move it through 20 different accounts to hide the trail."</p>
+            </div>
+            <div class="card text-left border-l-4 border-blue-500">
+                <h3 class="text-xl font-bold mb-4 text-blue-400">The Human Limit</h3>
+                <p class="text-slate-300">Traditional bank systems look at single transactions. They are blind to the "Big Picture" of organized crime rings.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: The Solution -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10">Our Solution: The "Social Network" for Money</h2>
+        <div class="card max-w-4xl">
+            <p class="text-2xl text-slate-200 mb-6 font-semibold">We map out every transfer like a giant web.</p>
+            <ul class="text-left space-y-4 text-slate-400 text-lg">
+                <li class="flex items-center"><span class="h-2 w-2 bg-red-500 rounded-full mr-3"></span> Every person is a <b>Dot</b>.</li>
+                <li class="flex items-center"><span class="h-2 w-2 bg-red-500 rounded-full mr-3"></span> Every payment is a <b>Line</b> connecting them.</li>
+                <li class="flex items-center"><span class="h-2 w-2 bg-red-500 rounded-full mr-3"></span> Every device (phone) is a <b>Shared Anchor</b>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 4: Red Flag 1 -->
+    <div class="slide">
+        <span class="text-amber-500 font-bold uppercase mb-2">Red Flag #1</span>
+        <h2 class="text-4xl font-bold mb-8">The "Round-Robin" Loop</h2>
+        <div class="flex items-center justify-center space-x-8 mb-8">
+            <div class="h-24 w-24 rounded-full border-2 border-slate-700 flex items-center justify-center bg-slate-800">Person A</div>
+            <div class="text-2xl">➔</div>
+            <div class="h-24 w-24 rounded-full border-2 border-slate-700 flex items-center justify-center bg-slate-800">Person B</div>
+            <div class="text-2xl">➔</div>
+            <div class="h-24 w-24 rounded-full border-2 border-slate-700 flex items-center justify-center bg-slate-800">Person C</div>
+        </div>
+        <p class="text-xl text-amber-400 font-semibold">"Money just moves in a circle to wash it."</p>
+        <p class="text-slate-400 mt-4 max-w-xl">Our AI detects these circular money laundering loops that human auditors often miss.</p>
+    </div>
+
+    <!-- Slide 5: Red Flag 2 -->
+    <div class="slide">
+        <span class="text-amber-500 font-bold uppercase mb-2">Red Flag #2</span>
+        <h2 class="text-4xl font-bold mb-8">The "Funnel" (Smurfing)</h2>
+        <div class="card max-w-3xl border-t-4 border-amber-500">
+            <p class="text-2xl mb-4 text-slate-100">"10 people sending tiny amounts to 1 Kingpin."</p>
+            <p class="text-slate-400">By breaking a big illegal payment into 100 small "smurf" payments, scammers try to stay under the radar. Our system spots the sudden funneling of funds into a single point.</p>
+        </div>
+    </div>
+
+    <!-- Slide 6: Red Flag 3 -->
+    <div class="slide">
+        <span class="text-amber-500 font-bold uppercase mb-2">Red Flag #3</span>
+        <h2 class="text-4xl font-bold mb-8">The "Shared Phone" Strategy</h2>
+        <div class="card max-w-3xl border-t-4 border-purple-500">
+            <p class="text-2xl mb-4 text-slate-100">"5 victims... 1 Physical Device (IMEI)."</p>
+            <p class="text-slate-400">Organized gangs use one stolen phone to operate dozens of hijacked accounts. We link different people back to the exact same hardware ID to prove organized collusion.</p>
+        </div>
+    </div>
+
+    <!-- Slide 7: GraphRAG AI -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-8">The AI Forensic Investigator</h2>
+        <div class="grid grid-cols-2 gap-8 max-w-5xl">
+            <div class="text-left">
+                <h3 class="text-2xl font-bold text-red-400 mb-4">Autonomous Forensics</h3>
+                <p class="text-slate-300 leading-relaxed">Once a pattern is found, our AI (GraphRAG) acts as a high-level detective. It reads the "web of connections" 2 levels deep and writes a professional <b>Suspicious Activity Report (SAR)</b> automatically.</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-700 p-6 rounded-xl font-mono text-xs text-green-400 text-left">
+                [SYSTEM REPORT]<br>
+                > Analyzing Target: kingpin@okaxis<br>
+                > Found Smurfing Pattern (10 accounts)<br>
+                > Shared Hardware Link: IMEI_998877<br>
+                > VERDICT: CRITICAL RISK<br>
+                > ACTION: Freeze all connected VPAs.
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: The Dashboard -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-8">The Visual Workbench</h2>
+        <p class="text-xl text-slate-400 mb-10">We don't just show data; we show the <b>Evidence</b>.</p>
+        <div class="grid grid-cols-3 gap-6 max-w-6xl w-full">
+            <div class="card">
+                <div class="text-3xl mb-2">🌐</div>
+                <h4 class="font-bold mb-2">Live Graph</h4>
+                <p class="text-xs text-slate-500">Interactive map of money trails.</p>
+            </div>
+            <div class="card">
+                <div class="text-3xl mb-2">🚨</div>
+                <h4 class="font-bold mb-2">Risk Meter</h4>
+                <p class="text-xs text-slate-500">Instant severity rating (0-100).</p>
+            </div>
+            <div class="card">
+                <div class="text-3xl mb-2">📥</div>
+                <h4 class="font-bold mb-2">One-Click Export</h4>
+                <p class="text-xs text-slate-500">Download reports for compliance.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Conclusion -->
+    <div class="slide">
+        <h1 class="text-5xl font-bold mb-8 bg-gradient-to-r from-red-500 to-amber-500 bg-clip-text text-transparent">Stopping Scams Before They Succeed</h1>
+        <div class="card max-w-2xl border-2 border-red-500/30">
+            <p class="text-xl text-slate-200">Our Copilot helps banks and investigators see through the scammer's fog, trace the money trails instantly, and protect users with AI-driven intelligence.</p>
+        </div>
+        <h3 class="mt-12 text-slate-500 text-sm font-bold tracking-widest uppercase">Thank You // FraudCopilot 2026</h3>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progress');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            progressBar.style.width = ((currentSlide + 1) / slides.length * 100) + '%';
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') showSlide(currentSlide + 1);
+            if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+        });
+    </script>
+</body>
+</html>

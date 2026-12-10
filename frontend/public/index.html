@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudCopilot 2026 | Enterprise Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.5); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="glass border-b border-slate-800 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="h-3 w-3 rounded-full bg-red-500 animate-pulse"></div>
+            <span class="text-xl font-bold tracking-wider bg-gradient-to-r from-red-400 to-amber-400 bg-clip-text text-transparent">FRAUDCOPILOT // 2026</span>
+        </div>
+        <div class="flex items-center space-x-4 text-sm text-slate-400">
+            <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800">Engine: GraphRAG v2.4</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-950/50 border border-emerald-800/50 text-emerald-400 font-medium">● Systems Nominal</span>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 p-6">
+
+        <!-- Left Column: Flagged Leaderboard -->
+        <section class="lg:col-span-4 glass rounded-2xl p-5 flex flex-col h-[calc(100vh-7rem)]">
+            <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center justify-between">
+                <span>🚨 High-Risk Leaderboard</span>
+                <span id="flagged-count" class="text-xs px-2.5 py-1 rounded-full bg-red-950 border border-red-800 text-red-400">0 flagged</span>
+            </h2>
+            <div id="leaderboard-list" class="space-y-3 overflow-y-auto flex-1 pr-1">
+                <div class="text-slate-500 text-sm text-center py-10">Scanning transaction network...</div>
+            </div>
+        </section>
+
+        <!-- Right Column: Interactive Graph & SAR Report -->
+        <section class="lg:col-span-8 flex flex-col gap-6 h-[calc(100vh-7rem)]">
+
+            <!-- Visual Network Graph -->
+            <div class="glass rounded-2xl p-5 flex flex-col h-[55%]">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-lg font-semibold text-slate-200">🌐 2-Hop Knowledge Graph Topology</h2>
+                    <span id="target-badge" class="text-xs px-3 py-1 rounded-full bg-blue-950 border border-blue-800 text-blue-400 font-mono">Select target</span>
+                </div>
+                <div id="network-graph" class="flex-1 bg-slate-900/50 border border-slate-800/80 rounded-xl overflow-hidden"></div>
+            </div>
+
+            <!-- AI Forensic SAR Report -->
+            <div class="glass rounded-2xl p-5 flex flex-col h-[45%] overflow-hidden">
+                <h2 class="text-lg font-semibold text-slate-200 mb-3 flex items-center justify-between">
+                    <span>🤖 Explainable Forensic SAR Report</span>
+                    <button onclick="downloadSAR()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition border border-slate-700">Export Report</button>
+                </h2>
+                <div id="sar-content" class="flex-1 overflow-y-auto text-sm text-slate-300 space-y-3 bg-slate-900/40 p-4 rounded-xl border border-slate-800/60 font-mono">
+                    <span class="text-slate-500">Select any flagged VPA from the leaderboard to generate a compliance SAR...</span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        let network = null;
+        let currentSAR = "";
+
+        async function fetchScan() {
+            try {
+                const res = await fetch('/api/scan');
+                const data = await res.json();
+                renderLeaderboard(data);
+                if (data.length > 0) {
+                    investigate(data[0].upi_id);
+                }
+            } catch (err) {
+                document.getElementById('leaderboard-list').innerHTML = `<div class="text-red-400 text-sm text-center py-6">Backend offline. Run <code>python -m uvicorn backend.main:app</code></div>`;
+            }
+        }
+
+        function renderLeaderboard(items) {
+            document.getElementById('flagged-count').innerText = `${items.length} flagged`;
+            const container = document.getElementById('leaderboard-list');
+            container.innerHTML = items.map((item, idx) => `
+                <div onclick="investigate('${item.upi_id}')" class="group cursor-pointer glass hover:bg-slate-900/80 border border-slate-800/80 hover:border-slate-700 p-4 rounded-xl transition duration-200">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-mono font-semibold text-slate-200 group-hover:text-red-400 transition">${item.upi_id}</span>
+                        <span class="px-2 py-0.5 rounded text-xs font-bold ${item.risk_score >= 70 ? 'bg-red-950 text-red-400 border border-red-800' : 'bg-amber-950 text-amber-400 border border-amber-800'}">${item.risk_score}/100</span>
+                    </div>
+                    <p class="text-xs text-slate-400 truncate">${item.reasons}</p>
+                </div>
+            `).join('');
+        }
+
+        async function investigate(upiId) {
+            document.getElementById('target-badge').innerText = upiId;
+            document.getElementById('sar-content').innerHTML = `<div class="text-slate-500 animate-pulse">Synthesizing multi-hop GraphRAG evidence for ${upiId}...</div>`;
+
+            try {
+                const res = await fetch('/api/investigate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({upi_id: upiId})
+                });
+                const data = await res.json();
+                currentSAR = data.report;
+                document.getElementById('sar-content').innerHTML = `<div class="whitespace-pre-wrap">${data.report}</div>`;
+                renderGraph(data.nodes, data.edges, upiId);
+            } catch (err) {
+                document.getElementById('sar-content').innerHTML = `<div class="text-red-400">Error connecting to investigation engine.</div>`;
+            }
+        }
+
+        function renderGraph(nodes, edges, targetId) {
+            const container = document.getElementById('network-graph');
+            const visNodes = new vis.DataSet(nodes.map(n => ({
+                id: n.id,
+                label: n.id,
+                color: n.id === targetId ? '#ef4444' : (n.type === 'DEVICE_IMEI' ? '#f59e0b' : '#3b82f6'),
+                font: { color: '#ffffff', size: 12 }
+            })));
+
+            const visEdges = new vis.DataSet(edges.map(e => ({
+                from: e.from,
+                to: e.to,
+                arrows: 'to',
+                color: { color: '#475569', highlight: '#ef4444' }
+            })));
+
+            const data = { nodes: visNodes, edges: visEdges };
+            const options = {
+                physics: { barnesHut: { gravitationalConstant: -2000, centralGravity: 0.3, springLength: 95 } },
+                interaction: { hover: true }
+            };
+
+            if (network) network.destroy();
+            network = new vis.Network(container, data, options);
+        }
+
+        function downloadSAR() {
+            if (!currentSAR) return;
+            const blob = new Blob([currentSAR], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SAR_Report.md`;
+            a.click();
+        }
+
+        fetchScan();
+    </script>
+</body>
+</html>

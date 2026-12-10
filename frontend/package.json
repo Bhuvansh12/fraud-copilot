@@ -1,0 +1,12 @@
+{
+  "name": "fraud-copilot-frontend",
+  "version": "1.0.0",
+  "description": "Modern 2026 UI for GraphRAG Financial Fraud Copilot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

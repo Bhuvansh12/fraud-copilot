@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 520px;
+                 background-color: #0e1117;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#1f77b4", "font": {"color": "white"}, "id": "user_19@ibl", "label": "user_19@ibl", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_140@ybl", "label": "user_140@ybl", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_74@okaxis", "label": "user_74@okaxis", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_124@ibl", "label": "user_124@ibl", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_272634", "label": "IMEI_272634", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_381433", "label": "IMEI_381433", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_711878", "label": "IMEI_711878", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#ff4b4b", "font": {"color": "white"}, "id": "user_55@upi", "label": "user_55@upi", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_138@ibl", "label": "user_138@ibl", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_95@okaxis", "label": "user_95@okaxis", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_120@paytm", "label": "user_120@paytm", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_91@ybl", "label": "user_91@ybl", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_181@upi", "label": "user_181@upi", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_682765", "label": "IMEI_682765", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_117@ibl", "label": "user_117@ibl", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_180@ibl", "label": "user_180@ibl", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_134@paytm", "label": "user_134@paytm", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_465962", "label": "IMEI_465962", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_184@gpay", "label": "user_184@gpay", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_81@okaxis", "label": "user_81@okaxis", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_668969", "label": "IMEI_668969", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_725113", "label": "IMEI_725113", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_160@upi", "label": "user_160@upi", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_32@okaxis", "label": "user_32@okaxis", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_68@ibl", "label": "user_68@ibl", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_503906", "label": "IMEI_503906", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_497542", "label": "IMEI_497542", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_41@upi", "label": "user_41@upi", "shape": "dot", "title": "Type: UPI_ACCOUNT"}, {"color": "#ffa500", "font": {"color": "white"}, "id": "IMEI_774079", "label": "IMEI_774079", "shape": "dot", "title": "Type: DEVICE_IMEI"}, {"color": "#1f77b4", "font": {"color": "white"}, "id": "user_112@ybl", "label": "user_112@ybl", "shape": "dot", "title": "Type: UPI_ACCOUNT"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "user_19@ibl", "label": "Rs.2101.48", "title": "Rs.2101.48", "to": "user_117@ibl"}, {"arrows": "to", "from": "user_140@ybl", "label": "Rs.1547.46", "title": "Rs.1547.46", "to": "user_181@upi"}, {"arrows": "to", "from": "user_74@okaxis", "label": "Rs.1449.46", "title": "Rs.1449.46", "to": "user_181@upi"}, {"arrows": "to", "from": "user_124@ibl", "label": "Rs.4330.02", "title": "Rs.4330.02", "to": "user_55@upi"}, {"arrows": "to", "from": "user_124@ibl", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_272634"}, {"arrows": "to", "from": "user_124@ibl", "label": "Rs.2206.09", "title": "Rs.2206.09", "to": "user_120@paytm"}, {"arrows": "to", "from": "user_124@ibl", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_381433"}, {"arrows": "to", "from": "user_55@upi", "label": "Rs.1667.89", "title": "Rs.1667.89", "to": "user_117@ibl"}, {"arrows": "to", "from": "user_55@upi", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_497542"}, {"arrows": "to", "from": "user_55@upi", "label": "Rs.3999.27", "title": "Rs.3999.27", "to": "user_91@ybl"}, {"arrows": "to", "from": "user_55@upi", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_725113"}, {"arrows": "to", "from": "user_138@ibl", "label": "Rs.3747.72", "title": "Rs.3747.72", "to": "user_68@ibl"}, {"arrows": "to", "from": "user_138@ibl", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_711878"}, {"arrows": "to", "from": "user_138@ibl", "label": "Rs.2554.13", "title": "Rs.2554.13", "to": "user_55@upi"}, {"arrows": "to", "from": "user_138@ibl", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_465962"}, {"arrows": "to", "from": "user_95@okaxis", "label": "Rs.1087.06", "title": "Rs.1087.06", "to": "user_91@ybl"}, {"arrows": "to", "from": "user_120@paytm", "label": "Rs.1318.41", "title": "Rs.1318.41", "to": "user_180@ibl"}, {"arrows": "to", "from": "user_181@upi", "label": "Rs.367.93", "title": "Rs.367.93", "to": "user_55@upi"}, {"arrows": "to", "from": "user_181@upi", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_668969"}, {"arrows": "to", "from": "user_117@ibl", "label": "Rs.2143.89", "title": "Rs.2143.89", "to": "user_74@okaxis"}, {"arrows": "to", "from": "user_117@ibl", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_682765"}, {"arrows": "to", "from": "user_180@ibl", "label": "Rs.1391.04", "title": "Rs.1391.04", "to": "user_117@ibl"}, {"arrows": "to", "from": "user_134@paytm", "label": "Rs.3449.94", "title": "Rs.3449.94", "to": "user_138@ibl"}, {"arrows": "to", "from": "user_184@gpay", "label": "Rs.1231.5", "title": "Rs.1231.5", "to": "user_81@okaxis"}, {"arrows": "to", "from": "user_81@okaxis", "label": "Rs.3294.42", "title": "Rs.3294.42", "to": "user_55@upi"}, {"arrows": "to", "from": "user_81@okaxis", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_774079"}, {"arrows": "to", "from": "user_81@okaxis", "label": "Rs.3050.73", "title": "Rs.3050.73", "to": "user_112@ybl"}, {"arrows": "to", "from": "user_81@okaxis", "label": "", "title": "LOGGED_IN_ON", "to": "IMEI_503906"}, {"arrows": "to", "from": "user_160@upi", "label": "Rs.3333.77", "title": "Rs.3333.77", "to": "user_81@okaxis"}, {"arrows": "to", "from": "user_32@okaxis", "label": "Rs.710.03", "title": "Rs.710.03", "to": "user_117@ibl"}, {"arrows": "to", "from": "user_41@upi", "label": "Rs.66.06", "title": "Rs.66.06", "to": "user_117@ibl"}, {"arrows": "to", "from": "user_41@upi", "label": "Rs.585.07", "title": "Rs.585.07", "to": "user_180@ibl"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

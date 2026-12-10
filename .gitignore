@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+backend.log
+frontend.log
+dashboard.log
+unified.log
+node_modules/
+.env
+transactions.csv
+graph.html
+streamlit_server.log
+unified_server.log
+backend.pid
+backend/backend.log
+frontend/frontend.log
